@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/Button';
 import { Modal } from '@/components/ui/Modal';
 import { Expense } from '@/types/expense';
 import { useExpenses } from '@/context/ExpenseContext';
-import { exportToCSV } from '@/lib/utils';
+import { CloudExportModal } from '@/components/CloudExportModal';
 
 type View = 'dashboard' | 'expenses' | 'add';
 
@@ -18,6 +18,7 @@ export default function Home() {
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [isCloudExportModalOpen, setIsCloudExportModalOpen] = useState(false);
   const [selectedExpense, setSelectedExpense] = useState<Expense | null>(null);
 
   const handleEditExpense = (expense: Expense) => {
@@ -38,10 +39,6 @@ export default function Home() {
     }
   };
 
-  const handleExport = () => {
-    exportToCSV(expenses);
-  };
-
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
@@ -53,8 +50,12 @@ export default function Home() {
               <p className="text-sm text-gray-600 mt-1">Manage your personal finances</p>
             </div>
             <div className="flex gap-3">
-              <Button variant="secondary" onClick={handleExport} disabled={expenses.length === 0}>
-                Export CSV
+              <Button
+                variant="secondary"
+                onClick={() => setIsCloudExportModalOpen(true)}
+                disabled={expenses.length === 0}
+              >
+                ☁️ Export & Sync
               </Button>
               <Button onClick={() => setIsAddModalOpen(true)}>
                 + Add Expense
@@ -173,6 +174,13 @@ export default function Home() {
           </div>
         )}
       </Modal>
+
+      {/* Cloud Export Modal */}
+      <CloudExportModal
+        isOpen={isCloudExportModalOpen}
+        onClose={() => setIsCloudExportModalOpen(false)}
+        expenses={expenses}
+      />
 
       {/* Footer */}
       <footer className="bg-white border-t border-gray-200 mt-12">

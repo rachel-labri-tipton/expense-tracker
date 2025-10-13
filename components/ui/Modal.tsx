@@ -8,9 +8,10 @@ interface ModalProps {
   title: string;
   children: React.ReactNode;
   footer?: React.ReactNode;
+  size?: 'default' | 'large';
 }
 
-export const Modal = ({ isOpen, onClose, title, children, footer }: ModalProps) => {
+export const Modal = ({ isOpen, onClose, title, children, footer, size = 'default' }: ModalProps) => {
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden';
@@ -35,7 +36,9 @@ export const Modal = ({ isOpen, onClose, title, children, footer }: ModalProps) 
         />
 
         {/* Modal */}
-        <div className="relative bg-white rounded-lg shadow-xl max-w-lg w-full max-h-[90vh] overflow-y-auto">
+        <div className={`relative bg-white rounded-lg shadow-xl w-full max-h-[90vh] overflow-y-auto ${
+          size === 'large' ? 'max-w-4xl' : 'max-w-lg'
+        }`}>
           {/* Header */}
           <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200">
             <h2 className="text-xl font-semibold text-gray-900">{title}</h2>
