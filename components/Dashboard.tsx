@@ -5,11 +5,17 @@ import { useExpenses } from '@/context/ExpenseContext';
 import { calculateSummary, formatCurrency, getCategoryColor, getCategoryIcon } from '@/lib/utils';
 import { StatCard } from './ui/Card';
 import { ExpenseCategory } from '@/types/expense';
+import { Button } from './ui/Button';
+import { exportExpensesToCSV } from '@/lib/csvExport';
 
 export const Dashboard = () => {
   const { expenses, loading } = useExpenses();
 
   const summary = useMemo(() => calculateSummary(expenses), [expenses]);
+
+  const handleExport = () => {
+    exportExpensesToCSV(expenses);
+  };
 
   if (loading) {
     return (
@@ -30,6 +36,13 @@ export const Dashboard = () => {
 
   return (
     <div className="space-y-6">
+      {/* Export Button */}
+      <div className="flex justify-end">
+        <Button onClick={handleExport} variant="secondary">
+          Export Data
+        </Button>
+      </div>
+
       {/* Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <StatCard
